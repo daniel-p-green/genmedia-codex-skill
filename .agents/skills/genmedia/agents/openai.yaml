@@ -1,0 +1,7 @@
+interface:
+  display_name: "Genmedia"
+  short_description: "Use fal.ai media models from the terminal"
+  default_prompt: "Use $genmedia to find a fal.ai model, inspect its schema, and run a media generation."
+
+policy:
+  allow_implicit_invocation: true
