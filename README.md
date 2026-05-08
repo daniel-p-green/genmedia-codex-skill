@@ -1,6 +1,6 @@
 # genmedia Codex Skill
 
-A small Codex skill for using [`genmedia`](https://github.com/fal-ai-community/genmedia-cli), the agent-first CLI for fal.ai media generation.
+A small Codex skill for using [`genmedia`](https://github.com/fal-ai-community/genmedia-cli), the agent-first CLI for fal.ai media generation across 1200+ model endpoints.
 
 This skill teaches Codex when to use `genmedia`, how to install and verify it, how to inspect fal.ai model schemas, and how to run or monitor media generation jobs from the terminal with structured output.
 
@@ -28,7 +28,14 @@ mkdir -p .agents/skills
 cp -R /path/to/genmedia-codex-skill/.agents/skills/genmedia .agents/skills/
 ```
 
-For a user-local install:
+For a user-local Codex install:
+
+```bash
+mkdir -p ~/.codex/skills
+cp -R /path/to/genmedia-codex-skill/.agents/skills/genmedia ~/.codex/skills/
+```
+
+For a user-local `.agents` install:
 
 ```bash
 mkdir -p ~/.agents/skills
@@ -66,13 +73,18 @@ For agent workflows, prefer environment-based auth:
 
 ```bash
 export FAL_KEY="..."
-genmedia setup --non-interactive --output-format json --auto-load-env --no-auto-update
 ```
 
 Use interactive setup only when you want `genmedia` to manage local config:
 
 ```bash
 genmedia setup
+```
+
+To configure CLI defaults without the wizard:
+
+```bash
+genmedia setup --non-interactive --output-format json --no-auto-load-env --no-auto-update
 ```
 
 ## Example Workflows
